@@ -6,7 +6,7 @@ set -euo pipefail
 # Konfiguration
 # ============================================================
 # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
-ARGOCD_HELM_CHART_VERSION="${ARGOCD_HELM_CHART_VERSION:-9.4.10}"
+ARGOCD_HELM_CHART_VERSION="${ARGOCD_HELM_CHART_VERSION:-9.7.1}"
 ARGOCD_NAMESPACE="${ARGOCD_NAMESPACE:-argocd}"
 
 CLUSTER_NAME="${CLUSTER_NAME:-demo}"
