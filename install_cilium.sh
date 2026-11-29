@@ -6,7 +6,7 @@ set -euo pipefail
 # Konfiguration — ändra dessa variabler
 # ============================================================
 # renovate: datasource=helm depName=cilium registryUrl=https://helm.cilium.io/
-CILIUM_VERSION="${CILIUM_VERSION:-1.19.4}"
+CILIUM_VERSION="${CILIUM_VERSION:-1.20.5}"
 NAMESPACE="${NAMESPACE:-cilium-system}"
 RELEASE="${RELEASE:-cilium}"
 # renovate: datasource=go depName=sigs.k8s.io/gateway-api
