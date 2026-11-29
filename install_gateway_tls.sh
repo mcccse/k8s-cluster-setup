@@ -7,7 +7,7 @@ set -euo pipefail
 # Konfiguration
 # ============================================================
 # renovate: datasource=helm depName=cert-manager registryUrl=https://charts.jetstack.io
-CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-1.20.0}"
+CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.21.3}"
 GATEWAY_NAMESPACE="${GATEWAY_NAMESPACE:-gateway}"
 GATEWAY_NAME="${GATEWAY_NAME:-shared-gateway}"
 LETSENCRYPT_EMAIL="${LETSENCRYPT_EMAIL:-}"
