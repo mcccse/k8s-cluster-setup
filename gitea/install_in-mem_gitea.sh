@@ -115,7 +115,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: create-repo
-          image: curlimages/curl:8.11.1
+          image: curlimages/curl:8.23.0
           imagePullPolicy: IfNotPresent
           env:
             - name: GITEA_BASE
