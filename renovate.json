@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions kept as shell defaults (NAME=\"${NAME:-1.2.3}\"). The line above carries `# renovate: datasource=... depName=... [registryUrl=...]`.",
+      "managerFilePatterns": ["/\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n[A-Z_]+=\"\\$\\{[A-Z_]+:-(?<currentValue>[^}\"]+)\\}\""
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Container images written as `image: name:tag` inside the scripts' manifests.",
+      "managerFilePatterns": ["/\\.sh$/"],
+      "matchStrings": ["image:\\s*(?<depName>[^:\\s]+):(?<currentValue>[^\\s\"]+)"],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Talos supports specific Kubernetes versions: update them in one PR so the pair is reviewed together.",
+      "matchPackageNames": ["kubernetes/kubernetes", "siderolabs/talos"],
+      "groupName": "talos and kubernetes"
+    }
+  ]
+}

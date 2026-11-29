@@ -6,6 +6,7 @@ set -euo pipefail
 # ============================================================
 # Konfiguration
 # ============================================================
+# renovate: datasource=helm depName=hcloud-cloud-controller-manager registryUrl=https://charts.hetzner.cloud
 HCCM_VERSION="${HCCM_VERSION:-1.30.1}"
 NAMESPACE="${NAMESPACE:-hccm-system}"
 RELEASE="${RELEASE:-hccm}"
@@ -19,7 +20,7 @@ usage() {
   echo "Användning: $0"
   echo ""
   echo "Miljövariabler:"
-  echo "  HCCM_VERSION    Helm chart-version för CCM    (default: 1.30.1)"
+  echo "  HCCM_VERSION    Helm chart-version för CCM    (default: ${HCCM_VERSION})"
   echo "  HCLOUD_TOKEN    Hetzner API-token             (obligatorisk om secret saknas)"
   echo "  NAMESPACE       Namespace                     (default: hccm-system)"
   echo "  RELEASE         Helm release-namn             (default: hccm)"

@@ -11,9 +11,11 @@ CP_MACHINE_TYPE="${CP_MACHINE_TYPE:-cx23}" # cx23, cx32, cx42 ...
 WORKER_MACHINE_TYPE="${WORKER_MACHINE_TYPE:-cx23}"
 CP_REPLICAS="${CP_REPLICAS:-3}"
 WORKER_REPLICAS="${WORKER_REPLICAS:-2}"
+# renovate: datasource=github-releases depName=kubernetes/kubernetes
 KUBERNETES_VERSION="${KUBERNETES_VERSION:-v1.36.1}"
+# renovate: datasource=github-releases depName=siderolabs/talos
 TALOS_VERSION="${TALOS_VERSION:-v1.13.5}"
-TALOS_IMAGE_NAME="${TALOS_IMAGE_NAME:-talos-v1.13.5}" # caph-image-name label
+TALOS_IMAGE_NAME="${TALOS_IMAGE_NAME:-talos-${TALOS_VERSION}}" # caph-image-name label
 HETZNER_SECRET="${HETZNER_SECRET:-hetzner}"
 SSH_KEY_NAME="${SSH_KEY_NAME:-hcloudSSHKey}"
 POD_CIDR="${POD_CIDR:-10.244.0.0/16}"
@@ -34,9 +36,9 @@ usage() {
   echo "  WORKER_MACHINE_TYPE   Worker maskintyp           (default: cx23)"
   echo "  CP_REPLICAS           Antal control plane-noder  (default: 3)"
   echo "  WORKER_REPLICAS       Antal workers              (default: 2)"
-  echo "  KUBERNETES_VERSION    Kubernetes-version         (default: v1.35.0)"
-  echo "  TALOS_VERSION         Talos-version              (default: v1.12.4)"
-  echo "  TALOS_IMAGE_NAME      caph-image-name label      (default: talos-v1.12.4)"
+  echo "  KUBERNETES_VERSION    Kubernetes-version         (default: ${KUBERNETES_VERSION})"
+  echo "  TALOS_VERSION         Talos-version              (default: ${TALOS_VERSION})"
+  echo "  TALOS_IMAGE_NAME      caph-image-name label      (default: ${TALOS_IMAGE_NAME})"
   echo "  DRY_RUN               Generera manifest, applicera inte (default: false)"
   echo ""
   echo "Exempel:"

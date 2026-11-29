@@ -5,9 +5,11 @@ set -euo pipefail
 # ============================================================
 # Konfiguration — ändra dessa variabler
 # ============================================================
+# renovate: datasource=helm depName=cilium registryUrl=https://helm.cilium.io/
 CILIUM_VERSION="${CILIUM_VERSION:-1.19.4}"
 NAMESPACE="${NAMESPACE:-cilium-system}"
 RELEASE="${RELEASE:-cilium}"
+# renovate: datasource=github-releases depName=kubernetes-sigs/gateway-api
 GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-1.2.1}"
 
 # K8S_SERVICE_HOST och K8S_SERVICE_PORT löses ut automatiskt från
@@ -20,8 +22,8 @@ usage() {
   echo "Användning: $0"
   echo ""
   echo "Miljövariabler (alla har defaultvärden):"
-  echo "  CILIUM_VERSION      Cilium Helm chart-version   (default: 1.18.3)"
-  echo "  GATEWAY_API_VERSION Gateway API CRD-version     (default: 1.2.1)"
+  echo "  CILIUM_VERSION      Cilium Helm chart-version   (default: ${CILIUM_VERSION})"
+  echo "  GATEWAY_API_VERSION Gateway API CRD-version     (default: ${GATEWAY_API_VERSION})"
   echo "  NAMESPACE           Namespace för Cilium        (default: cilium-system)"
   echo "  RELEASE             Helm release-namn           (default: cilium)"
   echo "  K8S_SERVICE_HOST    Kubernetes API-host         (default: löses från kubeconfig)"

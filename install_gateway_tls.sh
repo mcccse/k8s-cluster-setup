@@ -6,6 +6,7 @@ set -euo pipefail
 # ============================================================
 # Konfiguration
 # ============================================================
+# renovate: datasource=helm depName=cert-manager registryUrl=https://charts.jetstack.io
 CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-1.20.0}"
 GATEWAY_NAMESPACE="${GATEWAY_NAMESPACE:-gateway}"
 GATEWAY_NAME="${GATEWAY_NAME:-shared-gateway}"
@@ -18,7 +19,7 @@ usage() {
   echo "Användning: $0"
   echo ""
   echo "Miljövariabler:"
-  echo "  CERT_MANAGER_VERSION   cert-manager Helm chart-version  (default: 1.20.0)"
+  echo "  CERT_MANAGER_VERSION   cert-manager Helm chart-version  (default: ${CERT_MANAGER_VERSION})"
   echo "  GATEWAY_NAMESPACE      Namespace för Gateway             (default: gateway)"
   echo "  GATEWAY_NAME           Namn på shared Gateway            (default: shared-gateway)"
   echo "  LETSENCRYPT_EMAIL      E-post till Let's Encrypt         (obligatorisk)"
