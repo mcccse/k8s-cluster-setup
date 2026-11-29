@@ -7,9 +7,7 @@
       "customType": "regex",
       "description": "Versions kept as shell defaults (NAME=\"${NAME:-1.2.3}\"). The line above carries `# renovate: datasource=... depName=... [registryUrl=...]`.",
       "managerFilePatterns": ["/\\.sh$/"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n[A-Z_]+=\"\\$\\{[A-Z_]+:-(?<currentValue>[^}\"]+)\\}\""
-      ]
+      "matchStrings": ["# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n[A-Z_]+=\"\\$\\{[A-Z_]+:-(?<currentValue>[^}\"]+)\\}\""]
     },
     {
       "customType": "regex",
@@ -21,9 +19,14 @@
   ],
   "packageRules": [
     {
-      "description": "Talos supports specific Kubernetes versions: update them in one PR so the pair is reviewed together.",
-      "matchPackageNames": ["kubernetes/kubernetes", "siderolabs/talos"],
+      "description": "Talos supports specific Kubernetes versions: update them in one PR so the pair is reviewed together. Both are looked up through the Go module proxy (proxy.golang.org), so Renovate needs no GitHub token.",
+      "matchPackageNames": ["k8s.io/kubernetes", "github.com/siderolabs/talos"],
       "groupName": "talos and kubernetes"
+    },
+    {
+      "description": "The script keeps the Gateway API version without the leading v; the Go proxy lists it with one.",
+      "matchPackageNames": ["sigs.k8s.io/gateway-api"],
+      "extractVersion": "^v(?<version>.+)$"
     }
   ]
 }

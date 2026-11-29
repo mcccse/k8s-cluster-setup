@@ -11,9 +11,9 @@ CP_MACHINE_TYPE="${CP_MACHINE_TYPE:-cx23}" # cx23, cx32, cx42 ...
 WORKER_MACHINE_TYPE="${WORKER_MACHINE_TYPE:-cx23}"
 CP_REPLICAS="${CP_REPLICAS:-3}"
 WORKER_REPLICAS="${WORKER_REPLICAS:-2}"
-# renovate: datasource=github-releases depName=kubernetes/kubernetes
+# renovate: datasource=go depName=k8s.io/kubernetes
 KUBERNETES_VERSION="${KUBERNETES_VERSION:-v1.36.1}"
-# renovate: datasource=github-releases depName=siderolabs/talos
+# renovate: datasource=go depName=github.com/siderolabs/talos
 TALOS_VERSION="${TALOS_VERSION:-v1.13.5}"
 TALOS_IMAGE_NAME="${TALOS_IMAGE_NAME:-talos-${TALOS_VERSION}}" # caph-image-name label
 HETZNER_SECRET="${HETZNER_SECRET:-hetzner}"
