@@ -7,7 +7,7 @@ set -euo pipefail
 # Konfiguration
 # ============================================================
 # renovate: datasource=helm depName=hcloud-cloud-controller-manager registryUrl=https://charts.hetzner.cloud
-HCCM_VERSION="${HCCM_VERSION:-1.30.1}"
+HCCM_VERSION="${HCCM_VERSION:-1.39.3}"
 NAMESPACE="${NAMESPACE:-hccm-system}"
 RELEASE="${RELEASE:-hccm}"
 REGION="${REGION:-fsn1}" # fsn1, nbg1, hel1 — används för LB location
