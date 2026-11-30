@@ -10,7 +10,7 @@ CILIUM_VERSION="${CILIUM_VERSION:-1.20.5}"
 NAMESPACE="${NAMESPACE:-cilium-system}"
 RELEASE="${RELEASE:-cilium}"
 # renovate: datasource=go depName=sigs.k8s.io/gateway-api
-GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-1.2.1}"
+GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-1.7.0}"
 
 # K8S_SERVICE_HOST och K8S_SERVICE_PORT löses ut automatiskt från
 # kubeconfig om de inte är satta explicit
