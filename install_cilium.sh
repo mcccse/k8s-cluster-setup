@@ -9,8 +9,10 @@ set -euo pipefail
 CILIUM_VERSION="${CILIUM_VERSION:-1.20.5}"
 NAMESPACE="${NAMESPACE:-cilium-system}"
 RELEASE="${RELEASE:-cilium}"
+# Must match what the Cilium release supports (Cilium 1.20: Gateway API v1.6.3, see its Gateway API docs);
+# renovate.json caps Renovate below 1.7.0 until CILIUM_VERSION moves.
 # renovate: datasource=go depName=sigs.k8s.io/gateway-api
-GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-1.2.1}"
+GATEWAY_API_VERSION="${GATEWAY_API_VERSION:-1.6.3}"
 
 # K8S_SERVICE_HOST och K8S_SERVICE_PORT löses ut automatiskt från
 # kubeconfig om de inte är satta explicit

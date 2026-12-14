@@ -24,9 +24,10 @@
       "groupName": "talos and kubernetes"
     },
     {
-      "description": "The script keeps the Gateway API version without the leading v; the Go proxy lists it with one.",
+      "description": "The script keeps the Gateway API version without the leading v; the Go proxy lists it with one. Cilium supports one Gateway API release (Cilium 1.20: v1.6.3), so stay below 1.7.0 until CILIUM_VERSION in install_cilium.sh moves and its Gateway API docs say otherwise.",
       "matchPackageNames": ["sigs.k8s.io/gateway-api"],
-      "extractVersion": "^v(?<version>.+)$"
+      "extractVersion": "^v(?<version>.+)$",
+      "allowedVersions": "<1.7.0"
     }
   ]
 }
