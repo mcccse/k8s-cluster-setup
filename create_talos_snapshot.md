@@ -4,9 +4,15 @@ Commands to generate a talos snapshot that can be used at Hetzner
 Surf to  <https://factory.talos.dev/>
 and review other options that can be enabled
 
+Run the commands from the root of this repo. The Talos version is not written here: it is read from the default
+in `create_cluster.sh` (the line Renovate updates), so the snapshot is always built for the version the cluster
+will ask for (`caph-image-name=talos-<version>`). Override it with `TALOS_VERSION=v1.x.y` before the first command.
+
 ```bash
 HCLOUD_LOCATION="hel1"
-TALOS_VERSION="v1.13.5"
+TALOS_VERSION="${TALOS_VERSION:-$(sed -n 's/^TALOS_VERSION="${TALOS_VERSION:-\(.*\)}"$/\1/p' create_cluster.sh)}"
+[ -n "${TALOS_VERSION}" ] || { echo "no Talos version found in create_cluster.sh" >&2; false; }
+echo "Building the snapshot for Talos ${TALOS_VERSION}"
 SCHEMATIC_ID=$(curl -sX POST \
   https://factory.talos.dev/schematics \
   -H "Content-Type: application/yaml" \
