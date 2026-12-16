@@ -46,15 +46,24 @@ hcloud server reboot talos-image-builder
 ```
 
 You will need the root passwd from previous step.
-Manually enter the following commands:
+Check that both variables are set (they are expanded here, on your machine, before ssh sends the
+commands; an empty one gives a wrong URL):
+
+```bash
+echo "SCHEMATIC_ID=${SCHEMATIC_ID:?} TALOS_VERSION=${TALOS_VERSION:?}"
+```
+
+The heredoc below is unquoted on purpose, so the variables above are filled in locally. Escape
+anything that must run on the server (`\$(...)`).
 
 ```bash
 BUILDER_IP=$(hcloud server ip talos-image-builder)
-ssh -o StrictHostKeyChecking=no root@${BUILDER_IP}
-# Note: SCHEMATIC_ID, TALOS_VERSION as variables do not exist on the server, copy-paste
-curl -LO "https://factory.talos.dev/image/${SCHEMATIC_ID}/${TALOS_VERSION}/hcloud-amd64.raw.xz"
+ssh -o StrictHostKeyChecking=no root@${BUILDER_IP} bash -s <<EOF
+set -euo pipefail
+curl -fLO "https://factory.talos.dev/image/${SCHEMATIC_ID}/${TALOS_VERSION}/hcloud-amd64.raw.xz"
 xz -d -c hcloud-amd64.raw.xz | dd of=/dev/sda bs=4M status=progress
 sync
+EOF
 ```
 
 ```bash
